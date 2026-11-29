@@ -7,6 +7,9 @@
 <ul>
     <!-- for loop-->
     {% for portfolio in active_portfolios %}
+    
+    <a href="{% url 'portfolio-detail' portfolio.pk %}">
+
    <!-- Displays the value of a template variable --> 
         <li>{{ portfolio.title }}</li>
     {% empty %}
