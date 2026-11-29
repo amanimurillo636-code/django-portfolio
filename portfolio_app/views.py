@@ -30,6 +30,7 @@ class StudentListView(ListView):
     context_object_name = 'students'
 
 # must import for every View
+# not every class
 from django.views.generic import DetailView
 from .models import Student
 
