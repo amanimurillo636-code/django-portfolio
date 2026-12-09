@@ -44,3 +44,25 @@ class PortfolioDetailView(DetailView):
     model = Portfolio
     template_name = 'portfolio_app/portfolio_detail.html'
     context_object_name = 'portfolio'
+
+from django.urls import reverse
+from django.views.generic.edit import CreateView
+
+class PortfolioCreateView(CreateView):
+    model = Portfolio
+    fields = ['student', 'title', 'about', 'contact_email', 'is_active']
+    template_name = 'portfolio_app/portfolio_form.html'
+
+    def get_success_url(self):
+        return reverse('portfolio-detail', kwargs={'pk': self.object.pk})
+
+class StudentCreateView(CreateView):
+    model = Student
+    fields = ['name', 'email', 'major']
+    template_name = 'portfolio_app/student_form.html'
+
+    def get_success_url(self):
+        return reverse(
+            'student-detail',
+            kwargs={'pk': self.object.pk}
+        )
